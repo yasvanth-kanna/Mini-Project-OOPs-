@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Habit Tracker</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:sans-serif;background:#080818;color:#e2e8f0;padding:20px}
+    h1{text-align:center;font-size:2rem;background:linear-gradient(135deg,#a855f7,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding:15px 0 5px}
+    p.s{text-align:center;color:#555;margin-bottom:15px}
+    .wrap{max-width:640px;margin:0 auto}
+    .card{background:#13102b;border:1px solid #5b21b6;border-radius:14px;padding:18px;margin-bottom:16px}
+    .row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+    .cir{background:linear-gradient(135deg,#7c3aed,#a855f7);border-radius:50%;width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+    .cir span:first-child{font-size:1.7rem;font-weight:900}
+    .cir span:last-child{font-size:0.55rem;letter-spacing:1px}
+    .xw{flex:1}.xw span{font-size:0.8rem;color:#888}
+    .bg{background:#0d0d1f;border-radius:99px;height:13px;border:1px solid #3b1f63;overflow:hidden;margin-top:5px}
+    .fill{height:100%;background:linear-gradient(90deg,#7c3aed,#a855f7,#38bdf8);border-radius:99px;transition:width .7s ease;min-width:4px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .box{background:#0c0c1e;border:1px solid #1e1b4b;border-radius:10px;padding:10px;text-align:center}
+    .box .v{font-size:1.3rem;font-weight:700;color:#a855f7}
+    .box .k{font-size:0.62rem;color:#475569;text-transform:uppercase}
+    .ar{display:flex;gap:8px;margin-bottom:16px}
+    input{flex:1;background:#12122a;border:1px solid #3b1f63;border-radius:10px;padding:11px 14px;color:#e2e8f0;font-size:0.9rem;outline:none}
+    input:focus{border-color:#7c3aed}
+    button.add{background:linear-gradient(135deg,#6d28d9,#a855f7);border:none;border-radius:10px;padding:11px 18px;color:#fff;font-weight:700;cursor:pointer}
+    .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .sh h2{font-size:0.9rem;color:#cbd5e1}
+    .pill{background:#7c3aed;color:#fff;border-radius:99px;padding:2px 9px;font-size:0.72rem}
+    .list{display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+    .hc{background:#111127;border:1px solid #1e1b3a;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:11px}
+    .hc.done{border-color:#065f46;background:#0a1f17}
+    .hi{font-size:1.7rem;width:36px;text-align:center;flex-shrink:0}
+    .hb{flex:1;min-width:0}
+    .hn{font-size:0.9rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}
+    .hm{font-size:0.72rem;display:flex;gap:7px;flex-wrap:wrap}
+    .hm .a{color:#fb923c;font-weight:600}.hm .b{color:#a78bfa;font-weight:600}.hm .c{color:#475569}
+    .hbt{display:flex;gap:5px;flex-shrink:0}
+    .bc{background:linear-gradient(135deg,#065f46,#059669);border:none;border-radius:8px;padding:7px 11px;color:#fff;font-size:0.78rem;font-weight:700;cursor:pointer}
+    .bc:disabled{background:#1e3a2e;color:#6ee7b7;cursor:default}
+    .bd{background:transparent;border:1px solid #7f1d1d;border-radius:8px;padding:7px 9px;color:#f87171;cursor:pointer}
+    .bd:hover{background:#450a0a}
+    .mt{text-align:center;padding:30px;color:#334155}
+    .bgf{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+    .bch{background:#1e1b4b;border:1px solid #6d28d9;border-radius:99px;padding:5px 13px;font-size:0.8rem;color:#c4b5fd}
+    .bn{background:linear-gradient(135deg,#14532d,#065f46);border:1px solid #059669;border-radius:10px;padding:10px;text-align:center;color:#a7f3d0;font-weight:600;margin-bottom:10px;display:none}
+    .toast{position:fixed;top:14px;right:14px;background:#1e1b4b;border:1px solid #7c3aed;border-radius:11px;padding:12px 16px;max-width:260px;z-index:99;transform:translateX(300px);transition:transform .3s ease}
+    .toast.show{transform:translateX(0)}
+    .toast .t{font-weight:700;color:#c4b5fd;font-size:0.85rem;margin-bottom:2px}
+    .toast .m{color:#94a3b8;font-size:0.78rem}
+    @media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.ar{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <h1>🎮 Gamified Habit Tracker</h1>
+  <p class="s">Build habits. Earn XP. Level up your life.</p>
+  <div class="wrap">
+    <div class="card">
+      <div class="row">
+        <div class="cir"><span id="lvl">1</span><span>LEVEL</span></div>
+        <div class="xw"><span>⚡ XP &nbsp;<span id="xpt">0/100</span></span><div class="bg"><div class="fill" id="xpb" style="width:0%"></div></div></div>
+      </div>
+      <div class="grid">
+        <div class="box"><div class="v" id="s1">0</div><div class="k">Total XP</div></div>
+        <div class="box"><div class="v" id="s2">0</div><div class="k">Habits</div></div>
+        <div class="box"><div class="v" id="s3">0</div><div class="k">Done Today</div></div>
+        <div class="box"><div class="v" id="s4">0</div><div class="k">Badges</div></div>
+      </div>
+    </div>
+    <div class="ar">
+      <input id="inp" type="text" placeholder="New habit... e.g. Morning Run" maxlength="60"/>
+      <button class="add" onclick="add()">＋ Add</button>
+    </div>
+    <div class="bn" id="bn">🎉 All habits done today! You are a champion!</div>
+    <div class="sh"><h2>📋 Habits</h2><span class="pill" id="hp">0</span></div>
+    <div class="list" id="list"><div class="mt">🌱 No habits yet!</div></div>
+    <div class="sh"><h2>🏆 Badges</h2><span class="pill" id="bp">0</span></div>
+    <div class="bgf" id="bgf"><span style="color:#334155;font-size:0.83rem">Complete habits to earn badges!</span></div>
+  </div>
+  <div class="toast" id="tst"><div class="t" id="tt"></div><div class="m" id="tm"></div></div>
+  <script>
+    const A='http://localhost:8080/api', IC={'First Step':'👣','On a Roll':'🔥','Week Warrior':'⚔️','Habit Hero':'🦸','Level 5 Legend':'⭐'};
+    let T;
+    window.onload=load;
+    document.getElementById('inp').addEventListener('keypress',e=>{if(e.key==='Enter')add()});
+    async function load(){try{render(await(await fetch(A+'/habits')).json())}catch(e){toast('⚠️','Server not running!')}}
+    function render(d){
+      document.getElementById('lvl').textContent=d.level;
+      document.getElementById('xpt').textContent=d.xpProgress+'/100';
+      document.getElementById('xpb').style.width=d.xpProgress+'%';
+      document.getElementById('s1').textContent=d.totalXP;
+      document.getElementById('s2').textContent=d.habits.length;
+      document.getElementById('s3').textContent=d.completedToday;
+      document.getElementById('s4').textContent=d.badges.length;
+      document.getElementById('hp').textContent=d.habits.length;
+      document.getElementById('bp').textContent=d.badges.length;
+      document.getElementById('bn').style.display=(d.habits.length>0&&d.completedToday===d.habits.length)?'block':'none';
+      const l=document.getElementById('list');
+      l.innerHTML=d.habits.length===0?'<div class="mt">🌱 No habits yet!</div>':d.habits.map(h=>{
+        const ic=h.completedToday?'✅':h.streak>=7?'🔥':h.streak>=3?'⚡':'⭕';
+        const fr=h.streak===0?'❄️':h.streak<3?'🔥':h.streak<7?'🔥🔥':'🔥🔥🔥';
+        return`<div class="hc ${h.completedToday?'done':''}"><div class="hi">${ic}</div><div class="hb"><div class="hn">${e(h.name)}</div><div class="hm"><span class="a">${fr} ${h.streak}d streak</span><span class="b">+${h.xpReward}XP</span><span class="c">×${h.totalCompletions}</span></div></div><div class="hbt"><button class="bc" onclick="done('${h.id}')" ${h.completedToday?'disabled':''}>${h.completedToday?'✅ Done':'✔ Complete'}</button><button class="bd" onclick="del('${h.id}','${e(h.name)}')">🗑️</button></div></div>`;
+      }).join('');
+      document.getElementById('bgf').innerHTML=d.badges.length===0?'<span style="color:#334155;font-size:0.83rem">Complete habits to earn badges!</span>':d.badges.map(b=>`<span class="bch">${IC[b]||'🏅'} ${b}</span>`).join('');
+    }
+    async function add(){const i=document.getElementById('inp'),n=i.value.trim();if(!n){toast('⚠️','Type a name!');return}try{const d=await(await fetch(A+'/habits/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n})})).json();if(d.success){i.value='';toast('✨','"'+n+'" added!');load()}}catch(x){toast('⚠️','Server offline?')}}
+    async function done(id){try{const d=await(await fetch(A+'/habits/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})})).json();toast(d.success?'🎉':'ℹ️',d.message);load()}catch(x){toast('⚠️','Error!')}}
+    async function del(id,n){if(!confirm('Delete "'+n+'"?'))return;try{const d=await(await fetch(A+'/habits/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})})).json();if(d.success){toast('🗑️','Deleted!');load()}}catch(x){toast('⚠️','Error!')}}
+    function toast(t,m){document.getElementById('tt').textContent=t;document.getElementById('tm').textContent=m;const x=document.getElementById('tst');x.classList.add('show');clearTimeout(T);T=setTimeout(()=>x.classList.remove('show'),3000)}
+    function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+  </script>
+</body>
+</html>

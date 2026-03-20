@@ -1,0 +1,5 @@
+Step1:open cmd
+Step2:cd C:\Users\HP\Desktop\HabitTracker
+Step3:java Main
+Step4:open browser
+Step5:Enter-'http://localhost:8080'
